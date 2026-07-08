@@ -9,7 +9,7 @@ public class TodoApplication {
         SpringApplication.run(TodoApplication.class, args);
         System.out.println("==================================");
         System.out.println("✅ Todo API is running!");
-        System.out.println("📋 API URL: http://localhost:8087/api/todos");
+        System.out.println("📋 API URL: http://localhost:8080/api/todos");
         System.out.println("==================================");
     }
 }

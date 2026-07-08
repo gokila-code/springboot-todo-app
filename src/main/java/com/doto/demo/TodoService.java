@@ -1,54 +1,38 @@
 package com.doto.demo;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class TodoService {
-    
+
     @Autowired
-    private TodoRepository todoRepository;
-    
-    public Todo createTodo(Todo todo) {
-        return todoRepository.save(todo);
-    }
-    
+    private TodoRepository repository;
+
     public List<Todo> getAllTodos() {
-        return todoRepository.findAll();
+        return repository.findAll();
     }
-    
-    public Optional<Todo> getTodoById(Long id) {
-        return todoRepository.findById(id);
+
+    public Todo saveTodo(Todo todo) {
+    return repository.save(todo);
     }
-    
-    public List<Todo> getTodosByStatus(Boolean completed) {
-        return todoRepository.findByCompleted(completed);
+
+    public Todo getTodoById(Long id) {
+        return repository.findById(id).orElse(null);
     }
-    
-    public List<Todo> searchTodos(String keyword) {
-        return todoRepository.findByTitleContainingIgnoreCase(keyword);
-    }
-    
-    public Todo updateTodo(Long id, Todo todoDetails) {
-        Todo existingTodo = todoRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Todo not found with id: " + id));
-        
-        existingTodo.setTitle(todoDetails.getTitle());
-        existingTodo.setDescription(todoDetails.getDescription());
-        existingTodo.setCompleted(todoDetails.getCompleted());
-        
-        return todoRepository.save(existingTodo);
-    }
-    
+
     public void deleteTodo(Long id) {
-        if (!todoRepository.existsById(id)) {
-            throw new RuntimeException("Todo not found with id: " + id);
-        }
-        todoRepository.deleteById(id);
+        repository.deleteById(id);
     }
-    
-    public void deleteAllTodos() {
-        todoRepository.deleteAll();
+    public Todo updateTodo(Long id, Todo updatedTodo) {
+      Todo todo = repository.findById(id).orElseThrow();
+
+      todo.setTitle(updatedTodo.getTitle());
+      todo.setDescription(updatedTodo.getDescription());
+      todo.setCompleted(updatedTodo.getCompleted());
+
+      return repository.save(todo);
     }
 }

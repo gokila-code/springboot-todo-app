@@ -1,74 +1,39 @@
 package com.doto.demo;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/todos")
-@CrossOrigin(origins = "*")
 public class TodoController {
-    
+
     @Autowired
-    private TodoService todoService;
-    
-    @PostMapping
-    public ResponseEntity<Todo> createTodo(@RequestBody Todo todo) {
-        Todo savedTodo = todoService.createTodo(todo);
-        return new ResponseEntity<>(savedTodo, HttpStatus.CREATED);
-    }
-    
+    private TodoService service;
+
+    // GET all todos
     @GetMapping
-    public ResponseEntity<List<Todo>> getAllTodos() {
-        List<Todo> todos = todoService.getAllTodos();
-        return ResponseEntity.ok(todos);
+    public List<Todo> getTodos() {
+        return service.getAllTodos();
     }
-    
+
+    // POST create todo
+    @PostMapping
+    public Todo addTodo(@RequestBody Todo todo) {
+        return service.saveTodo(todo);
+    }
     @GetMapping("/{id}")
-    public ResponseEntity<?> getTodoById(@PathVariable Long id) {
-        return todoService.getTodoById(id)
-            .map(ResponseEntity::ok)
-            .orElse(ResponseEntity.notFound().build());
+    public Todo getTodoById(@PathVariable Long id) {
+        return service.getTodoById(id);
     }
-    
-    @GetMapping("/status/{completed}")
-    public ResponseEntity<List<Todo>> getTodosByStatus(@PathVariable Boolean completed) {
-        List<Todo> todos = todoService.getTodosByStatus(completed);
-        return ResponseEntity.ok(todos);
-    }
-    
-    @GetMapping("/search")
-    public ResponseEntity<List<Todo>> searchTodos(@RequestParam String keyword) {
-        List<Todo> todos = todoService.searchTodos(keyword);
-        return ResponseEntity.ok(todos);
-    }
-    
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateTodo(@PathVariable Long id, @RequestBody Todo todo) {
-        try {
-            Todo updatedTodo = todoService.updateTodo(id, todo);
-            return ResponseEntity.ok(updatedTodo);
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+    public Todo updateTodo(@PathVariable Long id, @RequestBody Todo todo) {
+        return service.updateTodo(id, todo);
     }
-    
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteTodo(@PathVariable Long id) {
-        try {
-            todoService.deleteTodo(id);
-            return ResponseEntity.ok("Todo deleted successfully!");
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
-    }
-    
-    @DeleteMapping("/all")
-    public ResponseEntity<String> deleteAllTodos() {
-        todoService.deleteAllTodos();
-        return ResponseEntity.ok("All todos deleted successfully!");
+    public String deleteTodo(@PathVariable Long id) {
+       service.deleteTodo(id);
+       return "Todo Deleted Successfully!";
     }
 }

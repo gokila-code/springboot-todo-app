@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Todo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Edit Task</h1>
+
+<form th:action="@{/update}" th:object="${todo}" method="post">
+
+<input type="hidden" th:field="*{id}">
+
+<label>Title</label>
+<input type="text" th:field="*{title}" required>
+
+<label>Description</label>
+<textarea th:field="*{description}"></textarea>
+
+<br><br>
+
+<label>
+<input type="checkbox" th:field="*{completed}">
+Completed
+</label>
+
+<br><br>
+
+<button type="submit">Update</button>
+
+<a th:href="@{/}">
+<button type="button">Cancel</button>
+</a>
+
+</form>
+
+</div>
+
+</body>
+</html>
